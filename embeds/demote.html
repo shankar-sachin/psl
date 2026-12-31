@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<meta charset="utf-8">
+<style>
+input[type=text], select {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=radio], select {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+input[type=submit] {
+  width: 100%;
+  background-color: #0d98ba;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+div {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 20px;
+}
+</style>
+<body>
+
+<h3>Demotion/Promotion form</h3>
+
+<div>
+  <form action="/action_page.php">
+    <label for="fname">Full name</label>
+    <input type="text" id="fname" name="fullname" placeholder="Your name..">
+
+    <label for="lname">Demotion or promotion on which person?</label>
+    <input type="text" id="dpperson" name="dpperson" placeholder="Full name of person..">
+
+    <label for="Which league">Which league?</label>
+    <select id="wleague" name="whichleague" placeholder="Select Option">
+      <option value="AFL">AFL</option>
+      <option value="NFKL">NFKL</option>
+      <option value="FNFL">FNFL</option>
+      <option value="SNFL">SNFL</option>
+      <option value="NKFL">NKFL</option>
+      <option value="KGSL">KGSL</option>
+      <option value="NBL">NBL</option>
+      <option value="ANKFL">ANKFL</option>
+      <option value="NJFKAL">NJFKAL</option>
+    </select>
+  
+    
+   <label for="demoteorpromote" placeholder="Select Option">Demote or Promote</label> 
+   <select id="dorp" name="demoteorpromote" placeholder="Select Option">
+    <option value="promote">Promote</option>
+    <option value="demote">Demote</option>
+   </select>
+  
+    <input type="submit" value="Submit">
+  </form>
+</div>
+
+
+<script>
+/* No backend: these forms are visual only, so nothing is ever sent. */
+document.addEventListener("submit", function (e) { e.preventDefault(); });
+</script>
+</body>
+</html>
