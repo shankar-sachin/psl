@@ -1,31 +1,25 @@
 # FNFL
 
-Static copy of the FNFL Google Site (<https://sites.google.com/view/psl-fnfl/>).
-Plain HTML, CSS and JavaScript, with no build step.
+The website of the FNFL, part of the Pro Sports League: https://shankar-sachin.github.io/psl/
 
-## Run it
+It's plain HTML, CSS and JavaScript with nothing to install. GitHub Pages serves the files in this folder as they are.
 
-```bash
-python3 -m http.server 8000
-```
+## Changing something
 
-Then open <http://localhost:8000>. It also works on any static host, including in a subfolder.
+1. Edit the files in `src/`. Don't edit the `.html` files, they get overwritten.
+   - `src/data.mjs`: teams, stadiums, helmet colors, games, dates, free agents
+   - `src/pages.mjs`: the words and layout of each page
+   - `src/art.mjs`: the helmet, jersey, field and map drawings
+   - `assets/site.css` and `assets/site.js`: the look and the buttons
+2. Run `node build.mjs`.
+3. Commit and push to `main`.
 
-## Layout
+To set the next Ultimate Bowl, change `next` in `src/data.mjs`. A countdown shows up by itself while the date is in the future.
 
-| Path | What it is |
-| --- | --- |
-| `*.html`, `news/`, `voting/`, `super-bowl-51/` | One file per page, same names as the original URLs (`home` is `index.html`) |
-| `search.html` | Search results, powered by `assets/js/search-index.js` |
-| `embeds/` | The custom HTML embeds (forms, tabs, chat), shown in iframes |
-| `assets/css/` | `sites.css` and `theme.css` are the original styles, trimmed; `extra.css` is new |
-| `assets/js/site.js` | Menu, search, collapsible sections, carousel |
-| `assets/images/` | All images |
+## What is make-believe
 
-## Not connected to a backend
+The cart, orders, free-agent signings and promotions are saved in the visitor's own browser. Nothing is charged, shipped or sent anywhere. Ballots and sign-ups open the league's real Google and Microsoft forms.
 
-The forms in `embeds/` (login, sign up, cart, promote/demote, gallery, country, chat) are visual only.
-Each one blocks submission, so nothing typed into them is sent anywhere.
-To hook one up, remove the "No backend" script at the bottom of its file and point the form's `action` at a real endpoint.
+## Credits
 
-If you edit page text, update `assets/js/search-index.js` too, or search will not find it.
+Fonts: League Gothic and Libre Franklin, both under the SIL Open Font License (see `assets/fonts`). Map shapes: [us-atlas](https://github.com/topojson/us-atlas), from US Census Bureau data.
